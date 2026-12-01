@@ -1,0 +1,8 @@
+Medical Appointment No Shows (supplied 10,500-row sample)
+Source: https://www.kaggle.com/datasets/joniarroba/noshowappointments
+Original dataset: outpatient visits, Vitoria, Brazil, 2016. The supplied project describes a stratified sample from 110,527 records; its sampling script was not provided and provenance was not independently reproduced.
+Verified CSV: 10,500 rows; 14 columns (13 original inputs + target), 9,574 unique patient IDs; 8,380 attended, 2,120 missed; 0 missing cells; 0 duplicate rows.
+Target: No-show (No = 0, attended; Yes = 1, missed).
+Inputs: PatientId (group split only), AppointmentID (removed), Gender, ScheduledDay, AppointmentDay, Age, Neighbourhood, Scholarship, Hipertension, Diabetes, Alcoholism, Handcap, SMS_received.
+Engineered inputs: WaitingDays, SameDayBooking, ScheduledDayOfWeek, AppointmentDayOfWeek. Raw dates and identifiers are excluded; final X contains 13 original/engineered features before one-hot encoding.
+Prediction point: after SMS status is available and before the visit. Not a clinically validated tool.

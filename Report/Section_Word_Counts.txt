@@ -1,0 +1,10 @@
+1. Abstract: 157 words (required 150-250)
+2. Introduction: 555 words (required 500-700)
+3. Related Work: 816 words (required 800-1200)
+4. Methodology: 1083 words (required 1000-1500)
+5. Evaluation: 570 words (required 500-800)
+6. Results: 870 words (required 800-1200)
+7. Conclusion and Future Improvements: 467 words (required 400-600)
+
+Word counts are approximate and exclude headings, tables, figures and references.
+Source reading, sampling provenance, presentation link and similarity check remain to be completed.

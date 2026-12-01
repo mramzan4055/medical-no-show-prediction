@@ -1,0 +1,37 @@
+MEDICAL APPOINTMENT NO-SHOW — VIVA PRACTICE
+
+Project in 30 seconds:
+We predict whether a patient will miss an appointment. The dataset has 10,500 appointments and 13 final input features. We compare five classifiers with a dummy baseline. We split by patient so no patient appears in both training and test. Gradient Boosting was selected on training cross-validation, then tested on unseen patients. The model detects about 76% of missed appointments, but it also produces false alerts.
+
+1. What is X and y? X is the input features; y is No-show (0 attended, 1 missed).
+2. Why classification? There are only two output classes.
+3. What is EDA? Understanding the data with statistics and graphs before training.
+4. Why check missing values and duplicates? They may make training inaccurate or unfair. The file has none.
+5. Why drop IDs? They identify records/patients rather than useful generalizable predictors. PatientId is retained separately for grouping.
+6. Why create WaitingDays? It summarizes time between booking and appointment; waiting may relate to attendance.
+7. Why group split? Same patient may have several visits. All visits from one patient remain in one split.
+8. What is the split? 7,347 train / 3,153 test appointments, approximately 70/30, no shared patients.
+9. Why use random_state=42? To repeat the same split and randomized steps.
+10. Why one-hot encoding? Text such as neighbourhood becomes numeric indicator columns.
+11. Why scaling? Makes numeric magnitudes comparable for Logistic Regression. Trees do not require it.
+12. What is a Pipeline? A chain that fits preprocessing and the model only on training data, including each CV fold.
+13. What is class imbalance? 8,380 attend and 2,120 miss; the majority is attendance.
+14. Why a dummy model? It predicts attendance every time. Test accuracy is 80.11%, but recall for no-shows is zero.
+15. What are the five models? Logistic Regression, Decision Tree, Random Forest, Gradient Boosting, XGBoost.
+16. What is a Decision Tree? A tree of questions that routes records to predictions.
+17. Random Forest vs boosting? Forest averages many randomized trees; boosting builds trees sequentially to correct earlier mistakes.
+18. What is CV? Split the training set into three group-aware folds; rotate validation and average ROC-AUC.
+19. What is hyperparameter tuning? Trying settings such as depth and learning rate before final testing.
+20. Which model won and why? Gradient Boosting had the highest training CV ROC-AUC (0.7274); tuned CV AUC 0.7283.
+21. Why threshold 0.22? Training out-of-fold predictions gave the highest F1 at this cutoff among the tried thresholds. The test was not used to select it.
+22. Explain precision/recall. Precision: of alerts, fraction that really missed (32.81%). Recall: of actual no-shows, fraction detected (76.40%).
+23. F1? Harmonic mean of precision and recall, 0.4590.
+24. What is ROC-AUC? Measures ranking ability across thresholds; final test 0.7405. Dummy 0.5.
+25. What is AP? Average precision summarizes precision and recall; final test 0.3648 vs dummy 0.1989.
+26. Explain confusion matrix. 1,545 true negatives, 981 false positives, 148 false negatives, 479 true positives.
+27. Why lower accuracy than dummy? The model detects missed visits, so some attending patients get false alerts. Accuracy alone hides imbalance.
+28. What is feature importance? Shuffle a feature and see how much ROC-AUC falls. WaitingDays, Age and SameDayBooking ranked highest.
+29. Is SMS a cause? No. We only observe associations; SMS status must be known before predicting.
+30. Limitations? One historical location, no external/temporal validation, no calibration or causal assessment, missing behavioral factors, false alerts. This is educational, not clinical deployment.
+
+DEMO: Run the notebook, show data.shape, the shared patient assertion, CV table, final test table, confusion matrix and the single unseen prediction. Explain each value rather than reading a script.

@@ -1,0 +1,2 @@
+rows,features,train_rows,test_rows,train_patients,test_patients,train_rate,test_rate,selected_model,base_cv_auc,tuned_cv_auc,chosen_params,threshold,threshold_oof_f1,tn,fp,fn,tp
+10500,13,7347,3153,6701,2873,0.20321219545392677,0.1988582302568982,Gradient Boosting,0.7273892211331286,0.7283082714497761,"{'model__max_depth': 3, 'model__learning_rate': 0.05}",0.22000000000000003,0.4503105590062112,1545,981,148,479

@@ -1,0 +1,7 @@
+Dataset source:
+https://www.kaggle.com/datasets/joniarroba/noshowappointments
+
+Existing project folder link (from original ZIP; verify access and contents):
+https://drive.google.com/drive/folders/1QOfObOax9L7WZmCQNbjgBhx76_TO7tFp?usp=sharing
+
+Final Google Drive presentation/video link: [add and verify before submission]
